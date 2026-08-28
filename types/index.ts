@@ -3,6 +3,7 @@ export interface Instructor {
   name: string;
   role: string;
   imagePath: string;
+  instagramUrl: string;
 }
 
 export type CourseType = "egitim" | "tur";
