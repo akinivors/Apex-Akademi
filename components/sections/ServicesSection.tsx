@@ -1,33 +1,81 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import SectionKicker from "@/components/ui/SectionKicker";
 import ServiceCard from "@/components/ui/ServiceCard";
 import { courses } from "@/data/mockData";
+import type { CourseType } from "@/types";
+
+const FILTERS: { key: CourseType | "all"; label: string }[] = [
+  { key: "all", label: "Tüm Programlar" },
+  { key: "egitim", label: "Eğitimler" },
+  { key: "tur", label: "Geziler & Turlar" },
+];
 
 export default function ServicesSection() {
-  const egitimler = courses.filter((course) => course.type === "egitim");
-  const turlar = courses.filter((course) => course.type === "tur");
+  const [activeFilter, setActiveFilter] = useState<CourseType | "all">("all");
+
+  useEffect(() => {
+    const syncFilterFromHash = () => {
+      if (window.location.hash === "#turlar") setActiveFilter("tur");
+      else if (window.location.hash === "#egitimler") setActiveFilter("egitim");
+    };
+
+    syncFilterFromHash();
+    window.addEventListener("hashchange", syncFilterFromHash);
+    return () => window.removeEventListener("hashchange", syncFilterFromHash);
+  }, []);
+
+  const filteredCourses =
+    activeFilter === "all"
+      ? courses
+      : courses.filter((course) => course.type === activeFilter);
 
   return (
-    <section className="bg-light py-20">
+    <section id="egitimler" className="relative scroll-mt-24 bg-light py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div id="egitimler">
-          <h2 className="text-center text-3xl font-extrabold text-dark sm:text-4xl">
-            Eğitim Programlarımız
+        <span id="turlar" className="block scroll-mt-24" aria-hidden="true" />
+
+        <div className="text-center">
+          <SectionKicker label="Programlarımız" />
+          <h2 className="mt-4 text-3xl font-extrabold text-dark sm:text-4xl">
+            Eğitim ve Tur Programlarımız
           </h2>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {egitimler.map((course) => (
-              <ServiceCard key={course.id} course={course} />
-            ))}
-          </div>
+          <p className="mx-auto mt-3 max-w-2xl text-dark/60">
+            İhtiyacınıza en uygun programı seçin, WhatsApp&apos;tan anında
+            bilgi alın.
+          </p>
         </div>
 
-        <div id="turlar" className="mt-24">
-          <h2 className="text-center text-3xl font-extrabold text-dark sm:text-4xl">
-            Yaklaşan Turlarımız
-          </h2>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {turlar.map((course) => (
-              <ServiceCard key={course.id} course={course} />
-            ))}
-          </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {FILTERS.map((filter) => (
+            <button
+              key={filter.key}
+              type="button"
+              onClick={() => setActiveFilter(filter.key)}
+              className={`rounded-full border px-5 py-2 text-sm font-semibold transition-all duration-300 ${
+                activeFilter === filter.key
+                  ? "border-accent bg-accent text-light shadow-md shadow-accent/30"
+                  : "border-gray-300 bg-white text-dark/70 hover:border-accent/60 hover:text-accent"
+              }`}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+
+        {(activeFilter === "all" || activeFilter === "tur") && (
+          <p className="mt-6 text-center text-xs text-dark/50">
+            Tur tarihleri dönemsel olarak planlanır — güncel tarihler ve
+            kontenjan durumu için bize ulaşın.
+          </p>
+        )}
+
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {filteredCourses.map((course) => (
+            <ServiceCard key={course.id} course={course} />
+          ))}
         </div>
       </div>
     </section>

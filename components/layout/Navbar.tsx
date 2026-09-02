@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
@@ -16,9 +17,15 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-primary/95 backdrop-blur-sm shadow-lg shadow-black/10">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <a href="#" className="text-2xl font-extrabold italic tracking-tight">
-          <span className="text-accent">Apex</span>{" "}
-          <span className="text-light">Akademi</span>
+        <a href="#" className="flex items-center">
+          <Image
+            src="/brand/apex-logo-white.png"
+            alt="Apex Akademi"
+            width={904}
+            height={482}
+            priority
+            className="h-9 w-auto sm:h-10"
+          />
         </a>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -26,7 +33,7 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-light transition-colors hover:text-accent"
+                className="text-light transition-colors duration-300 hover:text-accent"
               >
                 {link.label}
               </a>
@@ -36,7 +43,7 @@ export default function Navbar() {
 
         <a
           href="#iletisim"
-          className="hidden rounded-md bg-accent px-5 py-2.5 font-semibold text-light transition-colors hover:bg-red-700 lg:inline-block"
+          className="hidden rounded-md bg-accent px-5 py-2.5 font-semibold text-light transition-all duration-300 hover:scale-105 hover:bg-red-700 hover:shadow-lg hover:shadow-accent/30 lg:inline-block"
         >
           Hemen İletişime Geç
         </a>
@@ -60,7 +67,7 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-md px-2 py-3 text-light transition-colors hover:text-accent"
+                  className="block rounded-md px-2 py-3 text-light transition-colors duration-300 hover:text-accent"
                 >
                   {link.label}
                 </a>
@@ -70,7 +77,7 @@ export default function Navbar() {
               <a
                 href="#iletisim"
                 onClick={() => setIsMenuOpen(false)}
-                className="block rounded-md bg-accent px-5 py-3 text-center font-semibold text-light transition-colors hover:bg-red-700"
+                className="block rounded-md bg-accent px-5 py-3 text-center font-semibold text-light transition-all duration-300 hover:bg-red-700"
               >
                 Hemen İletişime Geç
               </a>

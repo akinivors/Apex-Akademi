@@ -1,5 +1,8 @@
+import Image from "next/image";
+import Link from "next/link";
 import { Globe } from "lucide-react";
 
+import GridOverlay from "@/components/ui/GridOverlay";
 import InstagramIcon from "@/components/icons/InstagramIcon";
 
 const QUICK_LINKS = [
@@ -10,12 +13,22 @@ const QUICK_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-800 bg-dark py-12 text-light/70">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+    <footer className="relative overflow-hidden border-t border-gray-800 bg-dark py-12 text-light/70">
+      <GridOverlay />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
+      />
+
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
-          <p className="text-2xl font-extrabold italic text-accent">
-            Apex Akademi
-          </p>
+          <Image
+            src="/brand/apex-logo-white.png"
+            alt="Apex Akademi"
+            width={904}
+            height={482}
+            className="h-11 w-auto"
+          />
           <p className="mt-3 max-w-xs text-sm">
             Birlikte geziyor, birlikte keşfediyoruz.
           </p>
@@ -28,7 +41,10 @@ export default function Footer() {
           <ul className="mt-4 flex flex-col gap-2">
             {QUICK_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="text-sm transition-colors hover:text-accent">
+                <a
+                  href={link.href}
+                  className="text-sm transition-colors duration-300 hover:text-accent"
+                >
                   {link.label}
                 </a>
               </li>
@@ -46,7 +62,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="transition-colors hover:text-accent"
+              className="transition-all duration-300 hover:scale-110 hover:text-accent"
             >
               <InstagramIcon size={22} />
             </a>
@@ -55,7 +71,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="transition-colors hover:text-accent"
+              className="transition-all duration-300 hover:scale-110 hover:text-accent"
             >
               <Globe size={22} />
             </a>
@@ -63,8 +79,14 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mt-10 border-t border-gray-800 pt-8 text-center text-sm">
-        © 2026 Apex Akademi. Tüm hakları saklıdır.
+      <div className="relative mt-10 flex flex-col items-center gap-3 border-t border-gray-800 pt-8 text-center text-sm">
+        <p>© 2026 Apex Akademi. Tüm hakları saklıdır.</p>
+        <Link
+          href="/kvkk"
+          className="text-xs text-light/50 transition-colors duration-300 hover:text-accent"
+        >
+          KVKK Aydınlatma Metni
+        </Link>
       </div>
     </footer>
   );

@@ -4,6 +4,7 @@ export interface Instructor {
   role: string;
   imagePath: string;
   instagramUrl: string;
+  specialization?: string;
 }
 
 export type CourseType = "egitim" | "tur";
@@ -15,6 +16,7 @@ export interface Course {
   description: string;
   features: string[];
   imagePath: string;
+  badge?: string;
 }
 
 export type WhatsAppMessage = {

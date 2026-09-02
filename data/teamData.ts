@@ -7,6 +7,7 @@ export const teamData: Instructor[] = [
     role: "Kurucu Eğitmen",
     imagePath: "/images/placeholder.jpg",
     instagramUrl: "https://instagram.com/tolgaozemrak",
+    specialization: "Viraj & Acil Fren Uzmanı",
   },
   {
     id: "ender-akar",
@@ -14,6 +15,7 @@ export const teamData: Instructor[] = [
     role: "Kurucu Eğitmen",
     imagePath: "/images/placeholder.jpg",
     instagramUrl: "https://instagram.com/enderakar",
+    specialization: "İleri Sürüş & Teknik Analiz",
   },
   {
     id: "melih-cirpar",
@@ -21,6 +23,7 @@ export const teamData: Instructor[] = [
     role: "Kurucu Organizatör",
     imagePath: "/images/placeholder.jpg",
     instagramUrl: "https://instagram.com/apexakademiizmir",
+    specialization: "Tur Lideri & Rota Planlama",
   },
   {
     id: "oguzhan-karatas",
@@ -28,5 +31,6 @@ export const teamData: Instructor[] = [
     role: "Eğitmen",
     imagePath: "/images/placeholder.jpg",
     instagramUrl: "https://instagram.com/oguzhan_karatas",
+    specialization: "Kapalı Alan & Manevra Uzmanı",
   },
 ];

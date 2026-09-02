@@ -14,3 +14,10 @@ h6 {
 body {
   font-family: var(--font-inter), sans-serif;
 }
+
+.bg-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(249, 250, 251, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(249, 250, 251, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}

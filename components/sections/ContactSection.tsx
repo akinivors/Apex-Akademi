@@ -1,13 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
+
+import SectionKicker from "@/components/ui/SectionKicker";
 
 const COURSE_OPTIONS = [
   "Temel Sürüş",
   "Kapalı Alan",
   "İleri Sürüş",
   "Turlar",
+];
+
+const TRACK_FEATURES = [
+  "2000 m² Kapalı Parkur",
+  "Gece Aydınlatmalı",
+  "Özel Asfalt Zemin",
 ];
 
 const MAP_QUERY = encodeURIComponent("Bayraklı, İzmir");
@@ -17,6 +27,7 @@ type ContactFormState = {
   phone: string;
   course: string;
   message: string;
+  consent: boolean;
 };
 
 const INITIAL_FORM_STATE: ContactFormState = {
@@ -24,6 +35,7 @@ const INITIAL_FORM_STATE: ContactFormState = {
   phone: "",
   course: COURSE_OPTIONS[0],
   message: "",
+  consent: false,
 };
 
 export default function ContactSection() {
@@ -32,7 +44,14 @@ export default function ContactSection() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    const { name, value } = e.target;
+    const { name, value, type } = e.target;
+    if (type === "checkbox") {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: (e.target as HTMLInputElement).checked,
+      }));
+      return;
+    }
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -41,18 +60,24 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="iletisim" className="bg-light py-20">
+    <section id="iletisim" className="scroll-mt-24 bg-light py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-center text-3xl font-extrabold text-dark sm:text-4xl">
-          İletişim & Eğitim Alanımız
-        </h2>
+        <div className="text-center">
+          <SectionKicker label="İletişim" />
+          <h2 className="mt-4 text-3xl font-extrabold text-dark sm:text-4xl">
+            İletişim & Eğitim Alanımız
+          </h2>
+        </div>
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">
-          <div>
+          <div className="rounded-2xl border border-gray-200 bg-white/60 p-8 shadow-sm">
             <ul className="flex flex-col gap-4">
               <li className="flex items-center gap-3 text-dark">
                 <Phone className="shrink-0 text-accent" size={22} />
-                <a href="tel:+905402303035" className="hover:text-accent">
+                <a
+                  href="tel:+905402303035"
+                  className="transition-colors duration-300 hover:text-accent"
+                >
                   0540 230 30 35
                 </a>
               </li>
@@ -60,7 +85,7 @@ export default function ContactSection() {
                 <Mail className="shrink-0 text-accent" size={22} />
                 <a
                   href="mailto:apexakademi2025@gmail.com"
-                  className="hover:text-accent"
+                  className="transition-colors duration-300 hover:text-accent"
                 >
                   apexakademi2025@gmail.com
                 </a>
@@ -73,6 +98,31 @@ export default function ContactSection() {
               </li>
             </ul>
 
+            <div className="relative mt-6 h-40 w-full overflow-hidden rounded-xl shadow-md md:h-48">
+              <Image
+                src="/images/ofis-disi.jpg"
+                alt="Apex Akademi merkezi"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+
+            <h3 className="mt-8 border-l-4 border-accent pl-4 text-lg font-bold text-dark">
+              Pist ve Tesis Rehberi
+            </h3>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {TRACK_FEATURES.map((feature) => (
+                <span
+                  key={feature}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary"
+                >
+                  <CheckCircle2 size={14} className="text-accent" />
+                  {feature}
+                </span>
+              ))}
+            </div>
+
             <iframe
               src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
               title="Apex Akademi Konum"
@@ -82,7 +132,7 @@ export default function ContactSection() {
             />
           </div>
 
-          <div className="rounded-xl bg-white p-8 shadow-lg">
+          <div className="rounded-xl border border-gray-100 bg-white p-8 shadow-lg">
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               <div>
                 <label
@@ -98,7 +148,7 @@ export default function ContactSection() {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full rounded-md border border-gray-300 px-4 py-2.5 text-dark focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  className="w-full rounded-md border border-gray-300 px-4 py-2.5 text-dark transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                 />
               </div>
 
@@ -116,7 +166,7 @@ export default function ContactSection() {
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full rounded-md border border-gray-300 px-4 py-2.5 text-dark focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  className="w-full rounded-md border border-gray-300 px-4 py-2.5 text-dark transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                 />
               </div>
 
@@ -132,7 +182,7 @@ export default function ContactSection() {
                   name="course"
                   value={formData.course}
                   onChange={handleChange}
-                  className="w-full rounded-md border border-gray-300 px-4 py-2.5 text-dark focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  className="w-full rounded-md border border-gray-300 px-4 py-2.5 text-dark transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                 >
                   {COURSE_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -155,13 +205,35 @@ export default function ContactSection() {
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full resize-none rounded-md border border-gray-300 px-4 py-2.5 text-dark focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  className="w-full resize-none rounded-md border border-gray-300 px-4 py-2.5 text-dark transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                 />
               </div>
 
+              <label className="flex items-start gap-2.5 text-xs text-dark/70">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  required
+                  checked={formData.consent}
+                  onChange={handleChange}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+                />
+                <span>
+                  <Link
+                    href="/kvkk"
+                    target="_blank"
+                    className="font-semibold text-accent hover:underline"
+                  >
+                    KVKK Aydınlatma Metni
+                  </Link>
+                  &apos;ni okudum, kişisel verilerimin işlenmesini kabul
+                  ediyorum.
+                </span>
+              </label>
+
               <button
                 type="submit"
-                className="w-full rounded-md bg-accent py-3 font-semibold text-light transition-colors hover:bg-red-700"
+                className="w-full rounded-md bg-accent py-3 font-semibold text-light transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg hover:shadow-accent/30"
               >
                 Mesaj Gönder
               </button>
