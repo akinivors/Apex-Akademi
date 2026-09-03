@@ -14,8 +14,8 @@ const config: Config = {
         light: "#F9FAFB",
       },
       fontFamily: {
-        heading: ["var(--font-montserrat)"],
-        body: ["var(--font-inter)"],
+        heading: ["var(--font-heading)"],
+        body: ["var(--font-body)"],
       },
     },
   },

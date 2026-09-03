@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import GridOverlay from "@/components/ui/GridOverlay";
-import SectionKicker from "@/components/ui/SectionKicker";
 import TeamCard from "@/components/ui/TeamCard";
 import { teamData } from "@/data/teamData";
 
@@ -9,18 +8,16 @@ export default function TeamSection() {
   return (
     <section id="kadromuz" className="relative overflow-hidden bg-dark py-24 text-light">
       <GridOverlay />
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-3xl"
-      />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <SectionKicker label="Ekibimiz" theme="dark" />
-          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
+        <div className="max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-widest text-accent">
+            Ekibimiz
+          </span>
+          <h2 className="mt-2 border-l-4 border-accent pl-4 text-3xl font-extrabold sm:text-4xl">
             Uzman Kadromuz
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-light/70">
+          <p className="mt-4 pl-4 text-light/70">
             Deneyim, disiplin ve motosiklet tutkusuyla harmanlanmış profesyonel
             eğitmenlerimiz.
           </p>

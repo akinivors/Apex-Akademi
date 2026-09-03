@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import GridOverlay from "@/components/ui/GridOverlay";
-import SectionKicker from "@/components/ui/SectionKicker";
 
 const GALLERY_IMAGES = [
   {
@@ -44,16 +43,15 @@ const GALLERY_IMAGES = [
 
 export default function GallerySection() {
   return (
-    <section id="galeri" className="relative scroll-mt-24 overflow-hidden bg-dark py-24 text-light">
+    <section id="galeri" className="relative scroll-mt-24 overflow-hidden bg-dark py-28 text-light">
       <GridOverlay />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <SectionKicker label="Galeri" theme="dark" />
-          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
             Sahadan Kareler
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-light/70">
+          <p className="max-w-sm text-sm text-light/60">
             Eğitimlerimizden ve turlarımızdan gerçek anlar.
           </p>
         </div>

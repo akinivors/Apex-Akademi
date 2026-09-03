@@ -1,6 +1,5 @@
 import { Quote } from "lucide-react";
 
-import SectionKicker from "@/components/ui/SectionKicker";
 import { testimonialsData } from "@/data/testimonialsData";
 
 export default function TestimonialsSection() {
@@ -11,12 +10,9 @@ export default function TestimonialsSection() {
   return (
     <section className="bg-light py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <SectionKicker label="Yorumlar" />
-          <h2 className="mt-4 text-3xl font-extrabold text-dark sm:text-4xl">
-            Sürücülerimiz Ne Diyor?
-          </h2>
-        </div>
+        <h2 className="text-3xl font-extrabold text-dark sm:text-4xl">
+          Sürücülerimiz Ne Diyor?
+        </h2>
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
           {testimonialsData.map((testimonial) => (

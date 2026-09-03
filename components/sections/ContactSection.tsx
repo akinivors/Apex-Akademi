@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
-import SectionKicker from "@/components/ui/SectionKicker";
 import WindingRoadDivider from "@/components/ui/WindingRoadDivider";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import { logLead } from "@/utils/logLead";
@@ -95,14 +94,11 @@ export default function ContactSection() {
       <WindingRoadDivider className="pointer-events-none absolute inset-x-0 top-0 h-72 w-full -scale-x-100 text-primary/[0.07]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <SectionKicker label="İletişim" />
-          <h2 className="mt-4 text-3xl font-extrabold text-dark sm:text-4xl">
-            İletişim & Eğitim Alanımız
-          </h2>
-        </div>
+        <h2 className="text-3xl font-extrabold text-dark sm:text-4xl">
+          İletişim & Eğitim Alanımız
+        </h2>
 
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2">
           <div className="rounded-2xl border border-gray-200 bg-white/60 p-8 shadow-sm">
             <ul className="flex flex-col gap-4">
               <li className="flex items-center gap-3 text-dark">

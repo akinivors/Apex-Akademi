@@ -42,7 +42,7 @@ export default function ServicesSection() {
 
         <div className="text-center">
           <SectionKicker label="Programlarımız" />
-          <h2 className="mt-4 text-3xl font-extrabold text-dark sm:text-4xl">
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-dark sm:text-5xl">
             Eğitim ve Tur Programlarımız
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-dark/60">

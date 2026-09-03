@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-import SectionKicker from "@/components/ui/SectionKicker";
 import WindingRoadDivider from "@/components/ui/WindingRoadDivider";
 import { faqData } from "@/data/faqData";
 
@@ -11,16 +10,16 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="relative overflow-hidden bg-light py-24">
+    <section className="relative overflow-hidden bg-light py-20">
       <WindingRoadDivider className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full text-primary/[0.07]" />
 
       <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <SectionKicker label="Merak Edilenler" />
-          <h2 className="mt-4 text-3xl font-extrabold text-dark sm:text-4xl">
-            Sıkça Sorulan Sorular
-          </h2>
-        </div>
+        <span className="text-xs font-bold uppercase tracking-widest text-accent">
+          Merak Edilenler
+        </span>
+        <h2 className="mt-2 border-l-4 border-accent pl-4 text-3xl font-extrabold text-dark sm:text-4xl">
+          Sıkça Sorulan Sorular
+        </h2>
 
         <div className="mt-10 flex flex-col gap-3">
           {faqData.map((item, index) => {

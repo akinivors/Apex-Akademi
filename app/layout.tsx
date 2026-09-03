@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Montserrat, Inter } from "next/font/google";
+import { Rajdhani, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const rajdhani = Rajdhani({
+  variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className={`scroll-smooth ${montserrat.variable} ${inter.variable}`}>
+    <html lang="tr" className={`scroll-smooth ${rajdhani.variable} ${plusJakartaSans.variable}`}>
       <body className="bg-light text-dark font-body antialiased">
         {children}
       </body>
