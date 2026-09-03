@@ -1,3 +1,5 @@
+import { Flag } from "lucide-react";
+
 export default function SectionKicker({
   label,
   theme = "light",
@@ -14,7 +16,7 @@ export default function SectionKicker({
     <span
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-widest ${themeClasses}`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+      <Flag className="text-accent" size={12} aria-hidden="true" />
       {label}
     </span>
   );

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import GridOverlay from "@/components/ui/GridOverlay";
+import SpeedLines from "@/components/ui/SpeedLines";
 
 const HERO_STATS = ["25+ Yıl Tecrübe", "MEB / TMF Onaylı", "500+ Mezun Sürücü"];
 
@@ -27,9 +28,14 @@ export default function Hero() {
           İzmir&apos;in Motosiklet İleri ve Güvenli Sürüş Akademisi
         </p>
 
-        <h1 className="text-4xl font-extrabold leading-tight text-light sm:text-5xl lg:text-6xl">
-          Trafikte fark yaratan şey cesaret değil, doğru tekniktir.
-        </h1>
+        <div className="relative">
+          <SpeedLines className="pointer-events-none absolute -left-16 top-1/2 hidden h-16 w-32 -translate-y-1/2 text-accent lg:block" />
+          <SpeedLines className="pointer-events-none absolute -right-16 top-1/2 hidden h-16 w-32 -translate-y-1/2 -scale-x-100 text-light/60 lg:block" />
+
+          <h1 className="text-4xl font-extrabold leading-tight text-light sm:text-5xl lg:text-6xl">
+            Trafikte fark yaratan şey cesaret değil, doğru tekniktir.
+          </h1>
+        </div>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg text-light/90">
           25 yıllık tecrübeyle; sadece motosiklet sürmeyi değil, yolu okumayı

@@ -1,3 +1,5 @@
+import MotoWatermark from "@/components/ui/MotoWatermark";
+
 export default function PhilosophySection() {
   return (
     <section
@@ -5,6 +7,7 @@ export default function PhilosophySection() {
       style={{ backgroundImage: "url(/images/topluluk-brifing.jpg)" }}
     >
       <div className="absolute inset-0 bg-primary/85" aria-hidden="true" />
+      <MotoWatermark className="absolute left-1/2 top-1/2 hidden w-[36rem] -translate-x-1/2 -translate-y-1/2 md:block" />
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <span className="text-6xl font-black leading-none text-accent/40" aria-hidden="true">

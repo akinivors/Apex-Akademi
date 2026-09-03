@@ -3,9 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
+import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import SectionKicker from "@/components/ui/SectionKicker";
+import WindingRoadDivider from "@/components/ui/WindingRoadDivider";
+import { SITE_CONFIG } from "@/data/siteConfig";
+import { logLead } from "@/utils/logLead";
+import { buildWhatsAppLink } from "@/utils/whatsapp";
 
 const COURSE_OPTIONS = [
   "Temel Sürüş",
@@ -20,7 +24,7 @@ const TRACK_FEATURES = [
   "Özel Asfalt Zemin",
 ];
 
-const MAP_QUERY = encodeURIComponent("Bayraklı, İzmir");
+const MAP_QUERY = encodeURIComponent(SITE_CONFIG.address);
 
 type ContactFormState = {
   name: string;
@@ -57,11 +61,40 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const lines = [
+      "Merhaba, Apex Akademi ile iletişime geçmek istiyorum.",
+      "",
+      `Ad Soyad: ${formData.name}`,
+      `Telefon: ${formData.phone}`,
+      `İlgilendiğim Eğitim: ${formData.course}`,
+    ];
+
+    if (formData.message.trim()) {
+      lines.push(`Mesaj: ${formData.message}`);
+    }
+
+    const whatsappHref = buildWhatsAppLink({
+      phone: SITE_CONFIG.whatsappPhone,
+      text: lines.join("\n"),
+    });
+
+    logLead({
+      source: "contact_form",
+      serviceTitle: formData.course,
+      name: formData.name,
+      phone: formData.phone,
+    });
+
+    window.open(whatsappHref, "_blank", "noopener,noreferrer");
+    setFormData(INITIAL_FORM_STATE);
   };
 
   return (
-    <section id="iletisim" className="scroll-mt-24 bg-light py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="iletisim" className="relative scroll-mt-24 overflow-hidden bg-light py-24">
+      <WindingRoadDivider className="pointer-events-none absolute inset-x-0 top-0 h-72 w-full -scale-x-100 text-primary/[0.07]" />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <SectionKicker label="İletişim" />
           <h2 className="mt-4 text-3xl font-extrabold text-dark sm:text-4xl">
@@ -75,26 +108,24 @@ export default function ContactSection() {
               <li className="flex items-center gap-3 text-dark">
                 <Phone className="shrink-0 text-accent" size={22} />
                 <a
-                  href="tel:+905402303035"
+                  href={`tel:${SITE_CONFIG.phoneHref}`}
                   className="transition-colors duration-300 hover:text-accent"
                 >
-                  0540 230 30 35
+                  {SITE_CONFIG.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-dark">
                 <Mail className="shrink-0 text-accent" size={22} />
                 <a
-                  href="mailto:apexakademi2025@gmail.com"
+                  href={`mailto:${SITE_CONFIG.email}`}
                   className="transition-colors duration-300 hover:text-accent"
                 >
-                  apexakademi2025@gmail.com
+                  {SITE_CONFIG.email}
                 </a>
               </li>
               <li className="flex items-start gap-3 text-dark">
                 <MapPin className="mt-1 shrink-0 text-accent" size={22} />
-                <span>
-                  R. İnce Mah. 1933 Sok. F16 Blok No:18/A Bayraklı / İZMİR
-                </span>
+                <span>{SITE_CONFIG.address}</span>
               </li>
             </ul>
 
@@ -233,9 +264,10 @@ export default function ContactSection() {
 
               <button
                 type="submit"
-                className="w-full rounded-md bg-accent py-3 font-semibold text-light transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg hover:shadow-accent/30"
+                className="flex w-full items-center justify-center gap-2 rounded-md bg-accent py-3 font-semibold text-light transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg hover:shadow-accent/30"
               >
-                Mesaj Gönder
+                <MessageCircle size={18} />
+                WhatsApp&apos;tan Gönder
               </button>
             </form>
           </div>

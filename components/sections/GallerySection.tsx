@@ -44,7 +44,7 @@ const GALLERY_IMAGES = [
 
 export default function GallerySection() {
   return (
-    <section className="relative overflow-hidden bg-dark py-24 text-light">
+    <section id="galeri" className="relative scroll-mt-24 overflow-hidden bg-dark py-24 text-light">
       <GridOverlay />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

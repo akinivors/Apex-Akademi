@@ -4,14 +4,17 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 import SectionKicker from "@/components/ui/SectionKicker";
+import WindingRoadDivider from "@/components/ui/WindingRoadDivider";
 import { faqData } from "@/data/faqData";
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-light py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-light py-24">
+      <WindingRoadDivider className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full text-primary/[0.07]" />
+
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <SectionKicker label="Merak Edilenler" />
           <h2 className="mt-4 text-3xl font-extrabold text-dark sm:text-4xl">

@@ -4,10 +4,14 @@ import { useState } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
+import CheckeredStrip from "@/components/ui/CheckeredStrip";
+
 const NAV_LINKS = [
+  { label: "Anasayfa", href: "#" },
   { label: "Eğitimler", href: "#egitimler" },
   { label: "Turlar", href: "#turlar" },
   { label: "Kadromuz", href: "#kadromuz" },
+  { label: "Galeri", href: "#galeri" },
   { label: "İletişim", href: "#iletisim" },
 ];
 
@@ -58,6 +62,8 @@ export default function Navbar() {
           {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </nav>
+
+      <CheckeredStrip className="h-3" />
 
       {isMenuOpen && (
         <div className="border-t border-light/10 bg-primary/95 backdrop-blur-sm lg:hidden">

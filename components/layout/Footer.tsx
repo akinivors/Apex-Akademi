@@ -4,11 +4,14 @@ import { Globe } from "lucide-react";
 
 import GridOverlay from "@/components/ui/GridOverlay";
 import InstagramIcon from "@/components/icons/InstagramIcon";
+import { SITE_CONFIG } from "@/data/siteConfig";
 
 const QUICK_LINKS = [
+  { label: "Anasayfa", href: "#" },
   { label: "Eğitimler", href: "#egitimler" },
   { label: "Turlar", href: "#turlar" },
   { label: "Kadromuz", href: "#kadromuz" },
+  { label: "Galeri", href: "#galeri" },
 ];
 
 export default function Footer() {
@@ -58,7 +61,7 @@ export default function Footer() {
           </h3>
           <div className="mt-4 flex gap-4">
             <a
-              href="https://www.instagram.com/apexakademiizmir/"
+              href={SITE_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -67,7 +70,7 @@ export default function Footer() {
               <InstagramIcon size={22} />
             </a>
             <a
-              href="https://www.facebook.com/apexakademiizmir"
+              href={SITE_CONFIG.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"

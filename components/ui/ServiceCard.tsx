@@ -1,10 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
+import { Flag } from "lucide-react";
 
 import type { Course } from "@/types";
+import { SITE_CONFIG } from "@/data/siteConfig";
+import { logLead } from "@/utils/logLead";
 import { buildWhatsAppLink } from "@/utils/whatsapp";
-
-const WHATSAPP_PHONE = "905402303035";
 
 const TYPE_LABELS: Record<Course["type"], string> = {
   egitim: "Eğitim",
@@ -15,7 +17,7 @@ export default function ServiceCard({ course }: { course: Course }) {
   const isTour = course.type === "tur";
 
   const whatsappHref = buildWhatsAppLink({
-    phone: WHATSAPP_PHONE,
+    phone: SITE_CONFIG.whatsappPhone,
     text: isTour
       ? `Merhaba, ${course.title} için güncel tarihleri öğrenmek istiyorum.`
       : `Merhaba, ${course.title} hakkında bilgi almak istiyorum.`,
@@ -23,7 +25,10 @@ export default function ServiceCard({ course }: { course: Course }) {
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl">
-      <div className="relative h-48 w-full overflow-hidden">
+      <div
+        className="relative h-48 w-full overflow-hidden"
+        style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 92%)" }}
+      >
         <Image
           src={course.imagePath}
           alt={course.title}
@@ -50,7 +55,7 @@ export default function ServiceCard({ course }: { course: Course }) {
         <ul className="mt-4 flex flex-1 flex-col gap-2">
           {course.features.map((feature) => (
             <li key={feature} className="flex items-center gap-2 text-sm text-dark/80">
-              <CheckCircle2 className="shrink-0 text-accent" size={16} />
+              <Flag className="shrink-0 text-accent" size={14} />
               {feature}
             </li>
           ))}
@@ -60,6 +65,14 @@ export default function ServiceCard({ course }: { course: Course }) {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            logLead({
+              source: "service_card",
+              serviceId: course.id,
+              serviceTitle: course.title,
+              serviceType: course.type,
+            })
+          }
           className="mt-6 block w-full rounded-md bg-accent px-4 py-3 text-center font-semibold text-light transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg hover:shadow-accent/30"
         >
           {isTour ? "WhatsApp'tan Tarihleri Öğren" : "WhatsApp'tan Bilgi Al"}

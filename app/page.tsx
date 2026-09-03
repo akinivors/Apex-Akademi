@@ -10,6 +10,7 @@ import TeamSection from "@/components/sections/TeamSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import TrustBanner from "@/components/sections/TrustBanner";
 import FloatingWhatsAppButton from "@/components/ui/FloatingWhatsAppButton";
+import RacingStripeDivider from "@/components/ui/RacingStripeDivider";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
       <PhilosophySection />
       <TeamSection />
       <GallerySection />
+      <RacingStripeDivider className="h-4" />
       <TestimonialsSection />
       <FAQSection />
       <ContactSection />

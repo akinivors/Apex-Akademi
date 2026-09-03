@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import SectionKicker from "@/components/ui/SectionKicker";
 import ServiceCard from "@/components/ui/ServiceCard";
+import WindingRoadDivider from "@/components/ui/WindingRoadDivider";
 import { courses } from "@/data/mockData";
 import type { CourseType } from "@/types";
 
@@ -33,8 +34,10 @@ export default function ServicesSection() {
       : courses.filter((course) => course.type === activeFilter);
 
   return (
-    <section id="egitimler" className="relative scroll-mt-24 bg-light py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="egitimler" className="relative scroll-mt-24 overflow-hidden bg-light py-24">
+      <WindingRoadDivider className="pointer-events-none absolute inset-x-0 top-0 h-80 w-full text-primary/[0.07] sm:h-96" />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <span id="turlar" className="block scroll-mt-24" aria-hidden="true" />
 
         <div className="text-center">

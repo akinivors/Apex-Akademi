@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { SITE_CONFIG } from "@/data/siteConfig";
+
 export const metadata: Metadata = {
   title: "KVKK Aydınlatma Metni | Apex Akademi",
   description:
@@ -26,7 +28,8 @@ export default function KvkkPage() {
             İşbu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması
             Kanunu (&quot;KVKK&quot;) uyarınca, veri sorumlusu sıfatıyla Apex
             Akademi (&quot;Apex Akademi&quot; veya &quot;biz&quot;) tarafından,
-            internet sitemiz üzerindeki iletişim formunu kullanan ziyaretçileri
+            internet sitemizdeki iletişim formunu dolduran veya
+            WhatsApp&apos;a yönlendiren butonları kullanan ziyaretçileri
             bilgilendirmek amacıyla hazırlanmıştır.
           </p>
         </section>
@@ -36,9 +39,14 @@ export default function KvkkPage() {
             2. İşlenen Kişisel Veriler
           </h2>
           <p className="mt-2">
-            İletişim formu aracılığıyla; ad soyad, telefon numarası,
-            ilgilendiğiniz eğitim türü ve tarafımıza ilettiğiniz mesaj
-            içeriği işlenmektedir.
+            İletişim formunu doldurduğunuzda; ad soyad, telefon numarası,
+            ilgilendiğiniz eğitim/tur programı ve tarafımıza ilettiğiniz
+            mesaj içeriği işlenmektedir. Ayrıca, hangi eğitim veya tur
+            programlarımızın ziyaretçilerimiz tarafından daha çok tercih
+            edildiğini anlayabilmek için; sitemizdeki WhatsApp yönlendirme
+            butonlarına yapılan tıklamalar, ad veya telefon numarası gibi
+            kimliğinizi belirleyici herhangi bir bilgi içermeksizin, yalnızca
+            hangi program kartından tıklandığı bilgisiyle kaydedilebilir.
           </p>
         </section>
 
@@ -48,8 +56,10 @@ export default function KvkkPage() {
           </h2>
           <p className="mt-2">
             Paylaştığınız kişisel veriler; talebinizin değerlendirilmesi,
-            tarafınızla iletişime geçilmesi ve eğitim/tur programlarımız
-            hakkında bilgi verilmesi amacıyla, KVKK&apos;nın 5. maddesinde
+            tarafınızla iletişime geçilmesi, eğitim/tur programlarımız
+            hakkında bilgi verilmesi ve hangi programların ziyaretçilerimiz
+            tarafından daha çok tercih edildiğinin analiz edilerek hizmet
+            kalitemizin geliştirilmesi amacıyla, KVKK&apos;nın 5. maddesinde
             belirtilen &quot;ilgili kişinin açık rızasının bulunması&quot;
             hukuki sebebine dayanarak işlenmektedir.
           </p>
@@ -60,8 +70,10 @@ export default function KvkkPage() {
             4. Kişisel Verilerin Toplanma Yöntemi
           </h2>
           <p className="mt-2">
-            Kişisel verileriniz, internet sitemizde yer alan iletişim formunu
-            doldurmanız suretiyle elektronik ortamda toplanmaktadır.
+            Kişisel verileriniz; internet sitemizde yer alan iletişim
+            formunu doldurmanız veya sitemizdeki WhatsApp yönlendirme
+            butonlarını kullanmanız suretiyle elektronik ortamda
+            toplanmaktadır.
           </p>
         </section>
 
@@ -99,10 +111,10 @@ export default function KvkkPage() {
           <p className="mt-2">
             Haklarınızı kullanmak veya sorularınız için bizimle{" "}
             <a
-              href="mailto:apexakademi2025@gmail.com"
+              href={`mailto:${SITE_CONFIG.email}`}
               className="font-semibold text-accent hover:underline"
             >
-              apexakademi2025@gmail.com
+              {SITE_CONFIG.email}
             </a>{" "}
             adresinden iletişime geçebilirsiniz.
           </p>
