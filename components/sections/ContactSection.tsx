@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CheckCircle2, ChevronDown, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import WindingRoadDivider from "@/components/ui/WindingRoadDivider";
 import { SITE_CONFIG } from "@/data/siteConfig";
@@ -204,19 +204,25 @@ export default function ContactSection() {
                 >
                   İlgilendiğiniz Eğitim
                 </label>
-                <select
-                  id="course"
-                  name="course"
-                  value={formData.course}
-                  onChange={handleChange}
-                  className="w-full rounded-md border border-gray-300 px-4 py-2.5 text-dark transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-                >
-                  {COURSE_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    id="course"
+                    name="course"
+                    value={formData.course}
+                    onChange={handleChange}
+                    className="w-full appearance-none rounded-md border border-gray-300 px-4 py-2.5 pr-10 text-dark transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  >
+                    {COURSE_OPTIONS.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={18}
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-accent"
+                  />
+                </div>
               </div>
 
               <div>

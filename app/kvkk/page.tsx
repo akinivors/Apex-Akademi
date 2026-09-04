@@ -19,7 +19,7 @@ export default function KvkkPage() {
       <h1 className="mt-6 text-3xl font-extrabold text-dark sm:text-4xl">
         KVKK Aydınlatma Metni
       </h1>
-      <p className="mt-2 text-sm text-dark/50">Son güncelleme: 2026</p>
+      <p className="mt-2 text-sm text-dark/50">Son güncelleme: 4 Eylül 2026</p>
 
       <div className="mt-8 flex flex-col gap-6 text-dark/80">
         <section>

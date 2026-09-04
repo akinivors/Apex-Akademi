@@ -26,14 +26,14 @@ export default function TestimonialsSection() {
               key={testimonial.name}
               className="relative flex flex-col rounded-xl border-y border-r border-l-4 border-gray-200 border-l-accent bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="absolute -right-3 -top-3 flex h-14 w-14 -rotate-12 items-center justify-center rounded-full border-2 border-accent bg-white shadow-md">
+              <div className="absolute -right-2 -top-2 flex h-11 w-11 -rotate-12 items-center justify-center rounded-full border-2 border-accent bg-white shadow-md sm:-right-3 sm:-top-3 sm:h-14 sm:w-14">
                 <Image
                   src="/brand/apex-icon-transparent.png"
                   alt=""
                   aria-hidden="true"
                   width={814}
                   height={440}
-                  className="h-7 w-7 object-contain"
+                  className="h-5 w-5 object-contain sm:h-7 sm:w-7"
                 />
               </div>
 
