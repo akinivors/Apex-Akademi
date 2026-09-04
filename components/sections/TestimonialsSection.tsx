@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { Star } from "lucide-react";
 
-import MotoWatermark from "@/components/ui/MotoWatermark";
+import SpeedLines from "@/components/ui/SpeedLines";
 import { testimonialsData } from "@/data/testimonialsData";
 
 export default function TestimonialsSection() {
@@ -23,21 +24,35 @@ export default function TestimonialsSection() {
           {testimonialsData.map((testimonial) => (
             <div
               key={testimonial.name}
-              className="relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl"
+              className="relative flex flex-col rounded-xl border-y border-r border-l-4 border-gray-200 border-l-accent bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <MotoWatermark className="pointer-events-none absolute -bottom-3 -right-3 w-24" />
-
-              <div className="relative flex gap-0.5">
-                {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <Star key={i} size={14} className="fill-accent text-accent" />
-                ))}
+              <div className="absolute -right-3 -top-3 flex h-14 w-14 -rotate-12 items-center justify-center rounded-full border-2 border-accent bg-white shadow-md">
+                <Image
+                  src="/brand/apex-icon-transparent.png"
+                  alt=""
+                  aria-hidden="true"
+                  width={814}
+                  height={440}
+                  className="h-7 w-7 object-contain"
+                />
               </div>
 
-              <p className="relative mt-3 flex-1 text-sm text-dark/80">
+              <div className="flex items-center justify-between pr-8">
+                <div className="flex gap-0.5">
+                  {Array.from({ length: testimonial.rating }).map((_, i) => (
+                    <Star key={i} size={14} className="fill-accent text-accent" />
+                  ))}
+                </div>
+                <SpeedLines className="h-4 w-10 text-accent/50" />
+              </div>
+
+              <p className="mt-3 flex-1 text-sm text-dark/80">
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
 
-              <div className="relative mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
+              <div className="bg-tread-divider mt-4 h-1.5 w-full" aria-hidden="true" />
+
+              <div className="mt-4 flex items-center justify-between">
                 <p className="font-bold text-dark">{testimonial.name}</p>
                 <span className="text-xs font-semibold text-dark/40">
                   Google
