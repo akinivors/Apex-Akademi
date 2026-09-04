@@ -3,7 +3,7 @@ import Image from "next/image";
 import GridOverlay from "@/components/ui/GridOverlay";
 import SpeedLines from "@/components/ui/SpeedLines";
 
-const HERO_STATS = ["25+ Yıl Tecrübe", "MEB / TMF Onaylı", "500+ Mezun Sürücü"];
+const HERO_STATS = ["25+ Yıl Tecrübe", "MEB / TMF Onaylı", "5.0 ★ Google Puanı"];
 
 export default function Hero() {
   return (

@@ -75,7 +75,7 @@ export default function ServicesSection() {
           </p>
         )}
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-4">
           {filteredCourses.map((course) => (
             <ServiceCard key={course.id} course={course} />
           ))}
