@@ -31,8 +31,8 @@ export default function TestimonialsSection() {
                   src="/brand/apex-icon-transparent.png"
                   alt=""
                   aria-hidden="true"
-                  width={814}
-                  height={440}
+                  width={40}
+                  height={22}
                   className="h-5 w-5 object-contain sm:h-7 sm:w-7"
                 />
               </div>

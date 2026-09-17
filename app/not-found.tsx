@@ -17,8 +17,8 @@ export default function NotFound() {
         <Image
           src="/brand/apex-logo-white.png"
           alt="Apex Akademi"
-          width={904}
-          height={482}
+          width={96}
+          height={51}
           className="mx-auto h-10 w-auto"
         />
 

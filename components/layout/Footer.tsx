@@ -28,8 +28,8 @@ export default function Footer() {
           <Image
             src="/brand/apex-logo-white.png"
             alt="Apex Akademi"
-            width={904}
-            height={482}
+            width={110}
+            height={59}
             className="h-11 w-auto"
           />
           <p className="mt-3 max-w-xs text-sm">

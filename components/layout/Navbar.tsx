@@ -25,8 +25,8 @@ export default function Navbar() {
           <Image
             src="/brand/apex-logo-white.png"
             alt="Apex Akademi"
-            width={904}
-            height={482}
+            width={96}
+            height={51}
             priority
             className="h-9 w-auto sm:h-10"
           />

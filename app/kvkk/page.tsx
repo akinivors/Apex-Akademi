@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "KVKK Aydınlatma Metni | Apex Akademi",
   description:
     "Apex Akademi kişisel verilerin korunması kanunu (KVKK) aydınlatma metni.",
+  alternates: {
+    canonical: "/kvkk",
+  },
 };
 
 export default function KvkkPage() {

@@ -6,8 +6,8 @@ export default function MotoWatermark({ className = "" }: { className?: string }
       src="/brand/apex-icon-watermark.png"
       alt=""
       aria-hidden="true"
-      width={814}
-      height={440}
+      width={576}
+      height={311}
       className={`pointer-events-none select-none opacity-[0.12] ${className}`}
     />
   );

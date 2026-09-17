@@ -1,4 +1,5 @@
 export const SITE_CONFIG = {
+  siteUrl: "https://apex-akademi.com",
   whatsappPhone: "905402303035",
   phoneDisplay: "0540 230 30 35",
   phoneHref: "+905402303035",
